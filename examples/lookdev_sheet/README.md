@@ -26,15 +26,18 @@ against `skill/lookdev-turntable/RECIPES.yaml` →
 
 | Field | Evidence it carries | Fails when |
 |---|---|---|
-| `rendered_exr_count` | how many variants actually rendered (≥2) | fewer frames than variants |
+| `rendered_exr_count` | number of rendered EXRs, from 2 to 8 | outside that range |
 | `lighting_variant_count` | how many rigs were staged (2-8) | the rig was never swapped |
 | `sheet_sha256` | SHA-256 of the delivered sheet, `^[0-9a-f]{64}$` | the sheet was not written or was truncated |
 | `camera_fixed` | `const: true` — the point of the sheet | the camera moved between variants |
 | `working_space` | `const: ACEScg` | the render was not scene-linear ACES |
 | `output_encoding_count` | `const: 1` | zero or stacked display encodings |
 
-The last three are the `STANDARD.md` gates re-expressed as contract constants, so
-a sheet that cannot prove them is rejected rather than merely warned about.
+The count fields have independent bounds; the schema does not check that there
+is at least one rendered EXR per lighting variant. Review that relationship
+separately. The last three are the `STANDARD.md` gates re-expressed as contract
+constants, so a sheet that cannot prove them is rejected rather than merely
+warned about.
 
 Record here: host and version, the commands in dispatch order, the run log, the
 per-variant EXR paths with their `sha256sum`, and the sheet's `sha256sum`. A run
