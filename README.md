@@ -63,8 +63,6 @@ Supported `<host>` values include `maya`, `blender`, `houdini`, `3dsmax`, and
 `unreal`. Omit `--dcc` to install the shared entry for a multi-host package.
 Use `dccmcp list` to select a live instance before calling a skill tool.
 
-This pack needs `dcc-mcp-core` 0.20.11 or newer for the outcome recipe runtime.
-
 ## Validate
 
 ```powershell
