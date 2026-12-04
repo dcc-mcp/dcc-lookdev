@@ -27,9 +27,41 @@ scene-linear material and 18% gray-sphere measurements.
 
 ## Install
 
-```powershell
-dcc-mcp-cli marketplace install dcc-lookdev-turntable --dcc unreal
+`dccmcp` is the primary control path for shell-capable agents. `dcc-mcp-cli`
+remains a compatibility entry point for existing scripts. If `dccmcp` is
+missing, install an official release from the `dcc-mcp/dcc-mcp-cli`
+repository. Download the installer, review it, and only then run it:
+
+```bash
+# Linux/macOS
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
 ```
+
+```powershell
+# Windows PowerShell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+The installer places `dccmcp` on `PATH` and creates the `dcc-mcp-cli`
+compatibility alias. Keep it current with `dccmcp update` (or the explicit
+`dccmcp update check` and `dccmcp update apply` forms). Agents must ask the
+user before downloading or staging an update.
+
+Install the skill package for the active DCC host:
+
+```bash
+dccmcp marketplace inspect dcc-lookdev-turntable
+dccmcp marketplace install dcc-lookdev-turntable --dcc <host>
+dccmcp load-skill lookdev-turntable --dcc-type <host>
+```
+
+Supported `<host>` values include `maya`, `blender`, `houdini`, `3dsmax`, and
+`unreal`. Omit `--dcc` to install the shared entry for a multi-host package.
+Use `dccmcp list` to select a live instance before calling a skill tool.
 
 ## Validate
 
