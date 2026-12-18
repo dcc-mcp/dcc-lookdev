@@ -27,9 +27,50 @@ scene-linear material and 18% gray-sphere measurements.
 
 ## Install
 
-```powershell
-dcc-mcp-cli marketplace install dcc-lookdev-turntable --dcc unreal
+`dccmcp` is the primary control path for shell-capable agents. `dcc-mcp-cli`
+remains a compatibility entry point for existing scripts. If `dccmcp` is
+missing, install an official release from the `dcc-mcp/dcc-mcp-cli`
+repository. Download the installer, review it, and only then run it:
+
+```bash
+# Linux/macOS
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
 ```
+
+```powershell
+# Windows PowerShell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+The installer creates the `dccmcp` command and the `dcc-mcp-cli` compatibility
+alias. It does not make them available in the current shell: on Linux/macOS,
+add the installer's reported directory to `PATH`; on Windows, open a new
+terminal so the updated user `PATH` takes effect. Confirm with `dccmcp --version`
+before continuing.
+
+Keep the CLI current with `dccmcp update` (or the explicit `dccmcp update check`
+and `dccmcp update apply` forms). Agents must ask the user before downloading
+or staging an update. Until the user approves an update, pass the global
+`--no-update-maintenance` flag on every `dccmcp` invocation so that no update
+is downloaded or staged implicitly; this also applies to the marketplace
+commands below when `DCC_MCP_CLI_AUTO_UPDATE` is enabled.
+
+Install the skill package for the active DCC host (add `--no-update-maintenance`
+until any update is approved):
+
+```bash
+dccmcp marketplace inspect dcc-lookdev-turntable --no-update-maintenance
+dccmcp marketplace install dcc-lookdev-turntable --dcc <host> --no-update-maintenance
+dccmcp load-skill lookdev-turntable --dcc-type <host> --no-update-maintenance
+```
+
+Supported `<host>` values include `maya`, `blender`, `houdini`, `3dsmax`, and
+`unreal`. Omit `--dcc` to install the shared entry for a multi-host package.
+Use `dccmcp list` to select a live instance before calling a skill tool.
 
 ## Validate
 
