@@ -46,17 +46,26 @@ Get-Content -Raw .\install-cli.ps1
 & .\install-cli.ps1
 ```
 
-The installer places `dccmcp` on `PATH` and creates the `dcc-mcp-cli`
-compatibility alias. Keep it current with `dccmcp update` (or the explicit
-`dccmcp update check` and `dccmcp update apply` forms). Agents must ask the
-user before downloading or staging an update.
+The installer creates the `dccmcp` command and the `dcc-mcp-cli` compatibility
+alias. It does not make them available in the current shell: on Linux/macOS,
+add the installer's reported directory to `PATH`; on Windows, open a new
+terminal so the updated user `PATH` takes effect. Confirm with `dccmcp --version`
+before continuing.
 
-Install the skill package for the active DCC host:
+Keep the CLI current with `dccmcp update` (or the explicit `dccmcp update check`
+and `dccmcp update apply` forms). Agents must ask the user before downloading
+or staging an update. Until the user approves an update, pass the global
+`--no-update-maintenance` flag on every `dccmcp` invocation so that no update
+is downloaded or staged implicitly; this also applies to the marketplace
+commands below when `DCC_MCP_CLI_AUTO_UPDATE` is enabled.
+
+Install the skill package for the active DCC host (add `--no-update-maintenance`
+until any update is approved):
 
 ```bash
-dccmcp marketplace inspect dcc-lookdev-turntable
-dccmcp marketplace install dcc-lookdev-turntable --dcc <host>
-dccmcp load-skill lookdev-turntable --dcc-type <host>
+dccmcp marketplace inspect dcc-lookdev-turntable --no-update-maintenance
+dccmcp marketplace install dcc-lookdev-turntable --dcc <host> --no-update-maintenance
+dccmcp load-skill lookdev-turntable --dcc-type <host> --no-update-maintenance
 ```
 
 Supported `<host>` values include `maya`, `blender`, `houdini`, `3dsmax`, and
